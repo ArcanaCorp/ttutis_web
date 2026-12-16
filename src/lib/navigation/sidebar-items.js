@@ -1,6 +1,7 @@
 export const navegacionPorRol = {
     admin: {
         roleLabel: 'Administrador',
+        homeLabel: 'Panel administrativo',
         homeHref: '/admin',
         sections: [
             {
@@ -45,6 +46,7 @@ export const navegacionPorRol = {
     },
     teacher: {
         roleLabel: 'Docente',
+        homeLabel: 'Panel docente',
         homeHref: '/teacher',
         sections: [
             {

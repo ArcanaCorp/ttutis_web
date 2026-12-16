@@ -47,7 +47,7 @@ export default function Card({
     trend = 'up',
     chartData = [12, 15, 13, 18, 17, 23, 22, 28, 26, 34, 31, 38],
     onMenuClick,
-    menuLabel = 'More options',
+    menuLabel = 'Mas opciones',
     className = '',
 }) {
     const IconoTendencia = trend === 'down' ? ArrowDownRight : ArrowUpRight;

@@ -1,10 +1,18 @@
 .barraLateral {
+  position: relative;
+  z-index: 30;
   display: flex;
   width: 12rem;
   min-width: 12rem;
-  min-height: 100vh;
+  height: calc(100vh - 1rem);
+  height: calc(100dvh - 1rem);
+  min-height: 0;
   flex-direction: column;
   padding: 1.25rem 0.65rem 1rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
   border-radius: 2rem;
   background: var(--gradient-sidebar-glass);
   -webkit-backdrop-filter: blur(22px) saturate(120%);
@@ -118,13 +126,14 @@
 
 .listaEnlaces {
   display: grid;
-  gap: 0.1rem;
+  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .enlace {
+  position: relative;
   display: flex;
   min-height: 2.25rem;
   align-items: center;
@@ -172,6 +181,10 @@
 .botonContraer:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+
+.elementoNavegacion {
+  position: relative;
 }
 
 .flecha {
@@ -314,8 +327,11 @@
 
 .contraida .nombreMarca,
 .contraida .tituloSeccion,
-.contraida .textoEnlace,
 .contraida .datosPerfil {
+  display: none;
+}
+
+.contraida .enlace > .textoEnlace {
   display: none;
 }
 
@@ -336,9 +352,76 @@
   padding-left: 0.4rem;
 }
 
-.contraida .flecha,
-.contraida .contenedorSubmenu {
+.contraida .flecha {
   display: none;
+}
+
+.tooltipFlotante {
+  position: fixed;
+  z-index: 1200;
+  padding: 0.48rem 0.7rem;
+  transform: translateY(-50%);
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 0.55rem;
+  background: #252a31;
+  box-shadow: 0 8px 22px rgb(20 27 33 / 20%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltipFlotante::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  border: 5px solid transparent;
+  border-right-color: #252a31;
+  content: '';
+}
+
+.submenuFlotante {
+  position: fixed;
+  z-index: 1190;
+  width: 13rem;
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  border: 1px solid rgb(31 41 55 / 8%);
+  border-radius: 0.85rem;
+  background: #ffffff;
+  box-shadow: 0 14px 34px rgb(31 41 55 / 16%);
+  animation: aparecerSubmenu 150ms ease both;
+}
+
+.listaSubmenuFlotante {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.45rem;
+  list-style: none;
+}
+
+.enlaceSubmenuFlotante {
+  min-height: 2.25rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 0.55rem;
+  color: var(--color-text);
+}
+
+.enlaceSubmenuFlotante:hover,
+.enlaceSubmenuFlotante.enlaceSubmenuActivo {
+  background: var(--color-surface-muted);
+  color: var(--color-primary);
+}
+
+@keyframes aparecerSubmenu {
+  from { opacity: 0; transform: translateY(-0.2rem); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .contraida .perfil {
@@ -354,7 +437,9 @@
   .barraLateral {
     width: 100%;
     min-width: 0;
+    height: auto;
     min-height: auto;
+    overflow: visible;
     border-radius: 0 0 1.5rem 1.5rem;
   }
 
@@ -362,6 +447,12 @@
     width: 100%;
     min-width: 0;
   }
+
+  .tooltipFlotante,
+  .submenuFlotante {
+    display: none;
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -371,5 +462,10 @@
   .contenedorSubmenu,
   .enlaceSubmenu {
     transition: none;
+  }
+
+  .tooltipFlotante,
+  .submenuFlotante {
+    animation: none;
   }
 }

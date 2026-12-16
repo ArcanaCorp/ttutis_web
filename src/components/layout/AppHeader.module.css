@@ -1,7 +1,7 @@
 .encabezadoAplicacion {
   position: absolute;
-  top: 1rem;
-  right: 1.5rem;
+  top: 1.75rem;
+  right: 1.75rem;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -38,7 +38,9 @@
 
 @media (max-width: 640px) {
   .encabezadoAplicacion {
-    top: 0.75rem;
-    right: 0.9rem;
+    position: static;
+    min-height: 2.5rem;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
   }
 }

@@ -1,6 +1,7 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import estilos from './Input.module.css';
 
 const clasesPorTamano = {
@@ -15,6 +16,7 @@ export default function Input({
     error,
     startIcon,
     endIcon,
+    variant = 'default',
     size = 'medium',
     fullWidth = true,
     id,
@@ -26,6 +28,7 @@ export default function Input({
     ...props
 }) {
     const idGenerado = useId();
+    const [mostrarContrasena, establecerMostrarContrasena] = useState(false);
     const idCampo = id || `input-${idGenerado}`;
     const idAyuda = helperText ? `${idCampo}-helper` : null;
     const idError = error ? `${idCampo}-error` : null;
@@ -33,6 +36,9 @@ export default function Input({
     const descripcionAsociada = [descripcionExterna, idAyuda, idError]
         .filter(Boolean)
         .join(' ');
+
+    const esPassword = variant === 'password' || type === 'password';
+    const tipoCampo = esPassword ? (mostrarContrasena ? 'text' : 'password') : type;
 
     const clasesContenedor = [
         estilos.contenedor,
@@ -64,7 +70,7 @@ export default function Input({
                 {startIcon && <span className={estilos.icono}>{startIcon}</span>}
                 <input
                     id={idCampo}
-                    type={type}
+                    type={tipoCampo}
                     className={[estilos.entrada, className].filter(Boolean).join(' ')}
                     disabled={disabled}
                     required={required}
@@ -73,6 +79,18 @@ export default function Input({
                     {...propsCampo}
                 />
                 {endIcon && <span className={estilos.icono}>{endIcon}</span>}
+                {esPassword && (
+                    <button
+                        type="button"
+                        className={estilos.botonVisibilidad}
+                        onClick={() => establecerMostrarContrasena((estadoActual) => !estadoActual)}
+                        disabled={disabled}
+                        aria-label={mostrarContrasena ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                        aria-pressed={mostrarContrasena}
+                    >
+                        {mostrarContrasena ? <EyeOff aria-hidden="true" /> : <Eye aria-hidden="true" />}
+                    </button>
+                )}
             </div>
 
             {helperText && !error && (

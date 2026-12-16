@@ -34,6 +34,7 @@ const clasesPorVariante = {
     flat: estilos.plano,
     ghost: estilos.fantasma,
     shadow: estilos.conSombra,
+    icon: estilos.soloIcono,
 };
 
 export default function Button({
@@ -83,8 +84,13 @@ export default function Button({
         }
     };
 
+    const esSoloIcono = variant === 'icon';
     const iconoIzquierdo = startIcon || (iconPosition === 'start' ? icon : null);
     const iconoDerecho = endIcon || (iconPosition === 'end' ? icon : null);
+    const contenidoSoloIcono = iconoIzquierdo || iconoDerecho || children;
+    const tieneEtiqueta =
+        !esSoloIcono &&
+        (typeof children === 'string' ? children.trim().length > 0 : children != null && children !== false);
 
     return (
         <button
@@ -95,13 +101,25 @@ export default function Button({
             onClick={manejarClic}
             {...props}
         >
-            {estaCargando ? (
-                <span className={estilos.indicadorCarga} aria-hidden="true" />
+            {esSoloIcono ? (
+                estaCargando ? (
+                    <span className={estilos.indicadorCarga} aria-hidden="true" />
+                ) : (
+                    contenidoSoloIcono != null && (
+                        <span className={estilos.icono}>{contenidoSoloIcono}</span>
+                    )
+                )
             ) : (
-                iconoIzquierdo && <span className={estilos.icono}>{iconoIzquierdo}</span>
+                <>
+                    {estaCargando ? (
+                        <span className={estilos.indicadorCarga} aria-hidden="true" />
+                    ) : (
+                        iconoIzquierdo && <span className={estilos.icono}>{iconoIzquierdo}</span>
+                    )}
+                    {tieneEtiqueta && <span className={estilos.etiqueta}>{children}</span>}
+                    {!estaCargando && iconoDerecho && <span className={estilos.icono}>{iconoDerecho}</span>}
+                </>
             )}
-            {children != null && <span className={estilos.etiqueta}>{children}</span>}
-            {!estaCargando && iconoDerecho && <span className={estilos.icono}>{iconoDerecho}</span>}
         </button>
     );
 }

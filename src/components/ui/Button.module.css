@@ -141,6 +141,35 @@
   box-shadow: var(--shadow-button-color);
 }
 
+.soloIcono {
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-boton);
+}
+
+.soloIcono.pequeno {
+  width: 1.875rem;
+  height: 1.875rem;
+}
+
+.soloIcono.mediano {
+  width: 2.375rem;
+  height: 2.375rem;
+}
+
+.soloIcono.grande {
+  width: 2.875rem;
+  height: 2.875rem;
+}
+
+.soloIcono .icono {
+  width: 1.25em;
+  height: 1.25em;
+}
+
 .solido:hover:not(:disabled),
 .conSombra:hover:not(:disabled) {
   filter: brightness(0.94);
@@ -155,6 +184,10 @@
 
 .conBorde:hover:not(:disabled) {
   background: var(--fondo-tenue-boton);
+}
+
+.soloIcono:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-boton) 12%, transparent);
 }
 
 .conSombra:hover:not(:disabled) {

@@ -3,6 +3,7 @@
 import Button from '@/components/ui/Button';
 import Input from '@/components/ui/Input';
 import estilos from './LoginScreen.module.css';
+import {LucideMail, Search} from "lucide-react";
 
 function simularInicioSesion() {
     return new Promise((resolver) => setTimeout(resolver, 1200));
@@ -40,6 +41,8 @@ export default function LoginScreen() {
                             autoComplete="email"
                             required
                             fullWidth
+                            startIcon={<LucideMail />}
+
                         />
                         <Input
                             id="password"
