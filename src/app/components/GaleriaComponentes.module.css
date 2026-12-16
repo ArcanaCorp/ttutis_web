@@ -1,0 +1,126 @@
+/*Galería de componentes de la librería de UI. Se centra en mostrar ejemplos de uso y estilos.*/
+.pagina {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.resumenFinanciero {
+  display: grid;
+  width: min(100%, 29rem);
+  gap: var(--space-3);
+}
+
+.encabezadoFinanciero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.tituloFinanciero {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.tarjetasFinancieras {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.tituloSeccion {
+  margin: 0;
+  font-size: 1.75rem;
+}
+
+.seccion {
+  display: grid;
+  gap: 1rem;
+}
+
+.seccion h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.fila {
+  display: flex;
+  min-height: 5.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.muestraEntradas {
+  display: grid;
+  width: min(100%, 42rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.filaAvatares {
+  display: flex;
+  min-height: 8rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.muestraAvatar {
+  display: grid;
+  min-width: 4rem;
+  justify-items: center;
+  gap: 0.5rem;
+}
+
+.etiquetaAvatar {
+  color: var(--color-text-secondary);
+  font-size: 0.6875rem;
+}
+
+.tamanoAvatar {
+  color: var(--color-text);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .pagina {
+    gap: var(--space-6);
+  }
+
+  .fila {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .tarjetasFinancieras {
+    gap: 0.625rem;
+  }
+
+  .muestraEntradas {
+    grid-template-columns: 1fr;
+  }
+
+  .filaAvatares {
+    justify-content: space-around;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .tarjetasFinancieras {
+    grid-template-columns: 1fr;
+  }
+}

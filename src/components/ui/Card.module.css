@@ -1,0 +1,139 @@
+.tarjeta {
+  display: grid;
+  min-width: 0;
+  min-height: 6.5rem;
+  grid-template-rows: auto 1fr auto;
+  padding: 0.625rem 0.875rem 0.75rem;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--fondo-tarjeta);
+  color: var(--color-card-text);
+}
+
+.ingresos {
+  --fondo-tarjeta: var(--color-card-income);
+  --color-linea-tarjeta: var(--color-line-income);
+}
+
+.gastos {
+  --fondo-tarjeta: var(--color-card-expense);
+  --color-linea-tarjeta: var(--color-line-expense);
+}
+
+.ahorros {
+  --fondo-tarjeta: var(--color-card-savings);
+  --color-linea-tarjeta: var(--color-line-savings);
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.titulo {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.botonMenu {
+  display: inline-flex;
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin: -0.25rem -0.35rem 0 0;
+  border: 0;
+  border-radius: 0.375rem;
+  padding: 0;
+  background: transparent;
+  color: var(--color-card-icon);
+  cursor: pointer;
+}
+
+.botonMenu:hover {
+  background: rgb(255 255 255 / 45%);
+}
+
+.botonMenu:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.botonMenu svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.grafico {
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  align-self: center;
+  overflow: visible;
+}
+
+.lineaGrafico {
+  fill: none;
+  stroke: var(--color-linea-tarjeta);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+}
+
+.valor {
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cambio {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.125rem;
+  font-size: 0.5625rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cambio svg {
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.alza {
+  color: var(--color-trend-positive);
+}
+
+.baja {
+  color: var(--color-trend-negative);
+}
+
+@media (max-width: 420px) {
+  .tarjeta {
+    min-height: 6rem;
+    padding: 0.625rem;
+  }
+
+  .valor {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,58 @@
+:root {
+  --color-default: #3f3f46;
+  --color-primary: #2E6B66;
+  --color-secondary: #9353d3;
+  --color-success: #17c964;
+  --color-warning: #f5a524;
+  --color-danger: #f31260;
+
+  --color-on-default: #ffffff;
+  --color-on-primary: #FFFFFF;
+  --color-on-secondary: #ffffff;
+  --color-on-success: #ffffff;
+  --color-on-warning: #171717;
+  --color-on-danger: #ffffff;
+  --color-text: #1f2937;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f4f5;
+  --color-border: #d4d4d8;
+  --gradient-sidebar-glass: linear-gradient(
+    180deg,
+    #dfecea 0%,
+    #e9f0f0 32%,
+    #f2f3f5 68%,
+    #f5f6f7 100%
+  );
+
+  --shadow-button-color: 0 4px 12px color-mix(in srgb, var(--color-primary) 28%, transparent);
+  --shadow-button-color-hover: 0 7px 18px color-mix(in srgb, var(--color-primary) 35%, transparent);
+
+  --font-family-sans: var(--font-outfit), Arial, Helvetica, sans-serif;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 999px;
+
+  --color-card-text: #263238;
+  --color-text-secondary: #9aa3ad;
+  --color-card-icon: #454e57;
+  --color-trend-positive: #4a5661;
+  --color-trend-negative: #d14b52;
+
+  --color-card-income: #e9f9ee;
+  --color-line-income: #9ccfad;
+  --color-card-expense: #fff0e8;
+  --color-line-expense: #dcae98;
+  --color-card-savings: #eaf1fc;
+  --color-line-savings: #a5b9dc;
+}

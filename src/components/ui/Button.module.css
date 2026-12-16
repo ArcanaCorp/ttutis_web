@@ -1,0 +1,206 @@
+.boton {
+  --color-boton: var(--color-default);
+  --color-texto-boton: var(--color-on-default);
+  --fondo-tenue-boton: color-mix(in srgb, var(--color-boton) 12%, var(--color-surface));
+  --borde-boton: color-mix(in srgb, var(--color-boton) 35%, var(--color-border));
+
+  display: inline-flex;
+  min-width: max-content;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  background: var(--color-boton);
+  color: var(--color-texto-boton);
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease,
+    opacity 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boton:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-boton) 35%, transparent);
+  outline-offset: 2px;
+}
+
+.boton:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pequeno {
+  min-height: 1.875rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+
+.mediano {
+  min-height: 2.375rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+}
+
+.grande {
+  min-height: 2.875rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.radioCompleto { border-radius: var(--radius-full); }
+.radioGrande { border-radius: var(--radius-lg); }
+.radioMediano { border-radius: var(--radius-md); }
+.radioPequeno { border-radius: var(--radius-sm); }
+.sinRadio { border-radius: 0; }
+
+.colorPredeterminado {
+  --color-boton: var(--color-default);
+  --color-texto-boton: var(--color-on-default);
+}
+
+.colorPrimario {
+  --color-boton: var(--color-primary);
+  --color-texto-boton: var(--color-on-primary);
+}
+
+.colorSecundario {
+  --color-boton: var(--color-secondary);
+  --color-texto-boton: var(--color-on-secondary);
+}
+
+.colorExito {
+  --color-boton: var(--color-success);
+  --color-texto-boton: var(--color-on-success);
+}
+
+.colorAdvertencia {
+  --color-boton: var(--color-warning);
+  --color-texto-boton: var(--color-on-warning);
+}
+
+.colorPeligro {
+  --color-boton: var(--color-danger);
+  --color-texto-boton: var(--color-on-danger);
+}
+
+.solido {
+  border-color: var(--color-boton);
+  background: var(--color-boton);
+  color: var(--color-texto-boton);
+}
+
+.difuminado {
+  border-color: var(--borde-boton);
+  background: var(--fondo-tenue-boton);
+  color: var(--color-boton);
+}
+
+.conBorde {
+  border-color: var(--color-boton);
+  background: transparent;
+  color: var(--color-boton);
+}
+
+.ligero {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--color-boton) 9%, var(--color-surface));
+  color: var(--color-boton);
+}
+
+.plano {
+  border-color: transparent;
+  background: var(--fondo-tenue-boton);
+  color: var(--color-boton);
+}
+
+.fantasma {
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-boton);
+}
+
+.conSombra {
+  border-color: var(--color-boton);
+  background: var(--color-boton);
+  color: var(--color-texto-boton);
+  box-shadow: var(--shadow-button-color);
+}
+
+.solido:hover:not(:disabled),
+.conSombra:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.difuminado:hover:not(:disabled),
+.ligero:hover:not(:disabled),
+.plano:hover:not(:disabled),
+.fantasma:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-boton) 18%, var(--color-surface));
+}
+
+.conBorde:hover:not(:disabled) {
+  background: var(--fondo-tenue-boton);
+}
+
+.conSombra:hover:not(:disabled) {
+  box-shadow: var(--shadow-button-color-hover);
+  transform: translateY(-1px);
+}
+
+.anchoCompleto {
+  display: flex;
+  width: 100%;
+}
+
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+}
+
+.icono {
+  display: inline-flex;
+  width: 1.2em;
+  height: 1.2em;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.icono > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.indicadorCarga {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: giro 650ms linear infinite;
+}
+
+@keyframes giro {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton { transition: none; }
+  .indicadorCarga { animation-duration: 1.5s; }
+}

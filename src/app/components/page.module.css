@@ -1,0 +1,12 @@
+/*Encabezado de la página de componentes*/
+.paginaComponentes {
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: var(--space-8);
+}
+
+@media (max-width: 640px) {
+  .paginaComponentes {
+    padding: var(--space-4);
+  }
+}

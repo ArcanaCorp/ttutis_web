@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
+import { getSupabaseConfig } from "./env";
 
 // Mantiene sincronizada la sesión de Supabase entre
 // el navegador y los componentes del servidor.
@@ -8,14 +9,15 @@ import { NextResponse } from "next/server";
 // mientras el usuario utiliza TTUTIS.
 
 export async function updateSession(request) {
+    const { url, key } = getSupabaseConfig();
 
     let supabaseResponse = NextResponse.next({
         request,
     });
 
     const supabase = createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL,
-        process.env.NEXT_PUBLIC_SUPABASE_KEY,
+        url,
+        key,
         {
             cookies: {
                 getAll() {

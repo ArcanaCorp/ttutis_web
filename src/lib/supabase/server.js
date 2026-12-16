@@ -1,12 +1,23 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { io } from "next/cache";
+import { getSupabaseConfig } from "./env";
 
-export async function createClient() {
+// Cada petición recibe su propio cliente y sus cookies; no se comparte sesión
+// entre usuarios. Las mutaciones propagan errores de escritura de cookies.
+    // Supabase consulta Date.now() al comprobar la expiración de la sesión.
+    // Con partialPrefetching, cookies() puede resolverse durante el prerender:
+    // io() reserva la creación y validación del cliente para la petición real.
+export async function createClient({ writable = false } = {}) {
+
+    await io();
     const cookieStore = await cookies();
+    const { url, key } = getSupabaseConfig();
 
     return createServerClient(
-        process.env.NEXT_PUBLIC_SUPABASE_URL,
-        process.env.NEXT_PUBLIC_SUPABASE_KEY,
+        url,
+        key,
         {
             cookies: {
                 getAll() {
@@ -17,7 +28,8 @@ export async function createClient() {
                         cookiesToSet.forEach(({ name, value, options }) => {
                             cookieStore.set(name, value, options);
                         });
-                    } catch {
+                    } catch (error) {
+                        if (writable) throw error;
                         // Los Server Components no pueden modificar cookies.
                         // La renovación de sesión debe manejarse mediante proxy.
                     }
