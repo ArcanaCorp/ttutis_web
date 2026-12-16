@@ -1,7 +1,7 @@
-import AppHeader from '@/components/layout/AppHeader';
+import PageHeader from '@/components/layout/PageHeader';
 
 export default function TeacherDashboardPage() {
     return (
-        <AppHeader title="Panel docente" />
+        <PageHeader title="Panel docente" />
     );
 }

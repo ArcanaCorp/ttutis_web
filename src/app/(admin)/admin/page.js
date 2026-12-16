@@ -1,10 +1,9 @@
-import AppHeader from '@/components/layout/AppHeader';
+import PageHeader from '@/components/layout/PageHeader';
 
 export default function AdminDashboardPage() {
     return (
         <section>
-            <AppHeader title="Panel administrativo" />
-            <p>El resumen del panel aparecerá aquí cuando se conecten los datos de la institución.</p>
+            <PageHeader title="Panel administrativo" />
          </section>
     );
 }

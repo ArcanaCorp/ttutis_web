@@ -156,13 +156,6 @@ export default function Sidebar({
         <aside className={claseBarraLateral} aria-label={`Navegación de ${navegacion.roleLabel}`}>
             <div className={estilos.barraSuperior}>
                 <Link className={estilos.marca} href={navegacion.homeHref} aria-label="TTUTIS, inicio">
-                    <span className={estilos.marcaIcono} aria-hidden="true">
-                        <span className={estilos.barrasMarca}>
-                            <span />
-                            <span />
-                            <span />
-                        </span>
-                    </span>
                     <span className={estilos.nombreMarca}>TTUTIS</span>
                 </Link>
                 <button

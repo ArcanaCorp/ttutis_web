@@ -1,9 +1,9 @@
-import AppHeader from '@/components/layout/AppHeader';
+import PageHeader from '@/components/layout/PageHeader';
 
 export default function ListaAlumnos() {
     return (
         <>
-            <AppHeader
+            <PageHeader
                 title="Listado general de estudiantes"
                 breadcrumbs={[
                     { label: 'Panel administrativo', href: '/admin' },
