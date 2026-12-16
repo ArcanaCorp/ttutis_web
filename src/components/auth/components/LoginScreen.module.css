@@ -1,0 +1,180 @@
+.pagina {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  place-items: center;
+  padding: 0;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgb(255 255 255 / 75%), transparent 40%),
+    linear-gradient(135deg, #d8eff8 0%, #e8f3f6 45%, #d4e8f1 100%);
+}
+
+.tarjetaInicioSesion {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  grid-template-columns: minmax(0, 1fr) minmax(24rem, 1fr);
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  box-shadow: 0 1.5rem 4rem rgb(38 75 91 / 18%);
+}
+
+.ilustracion {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  border-radius: 0;
+  background-color: #99cde2;
+  background-image:
+    linear-gradient(180deg, rgb(15 48 68 / 4%) 30%, rgb(15 38 45 / 56%) 100%),
+    url('/mascota.jpeg');
+  background-position: center;
+  background-size: cover;
+  color: #ffffff;
+}
+
+.ilustracion::after {
+  position: absolute;
+  right: -12%;
+  bottom: -18%;
+  left: -12%;
+  height: 38%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgb(65 105 74 / 75%), rgb(43 76 57 / 94%));
+  content: '';
+}
+
+.tituloIlustracion {
+  position: relative;
+  z-index: 1;
+}
+
+.tituloIlustracion {
+  max-width: 18ch;
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 4vw, 3.15rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  text-wrap: balance;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+}
+
+.panelFormulario {
+  display: flex;
+  width: min(100%, 36rem);
+  flex-direction: column;
+  justify-content: center;
+  justify-self: center;
+  padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+}
+
+.nombreMarca {
+  color: var(--color-text);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.encabezado {
+  margin-bottom: 1.75rem;
+  text-align: center;
+}
+
+.encabezado h2 {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-family: Impact, 'Arial Narrow', 'Arial Narrow Bold', var(--font-family-sans);
+  font-size: clamp(2rem, 3.5vw, 2.4rem);
+  font-stretch: condensed;
+  font-weight: 900;
+  letter-spacing: 0.015em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.encabezado p,
+.textoPie {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.formulario {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.recordarme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-text-secondary);
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+
+.recordarme input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--color-primary);
+}
+
+.textoPie {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  .tarjetaInicioSesion {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .ilustracion {
+    min-height: 38vh;
+    max-height: 24rem;
+  }
+
+  .tituloIlustracion {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .panelFormulario {
+    width: min(100%, 34rem);
+    min-height: 62vh;
+    padding: 2.25rem clamp(1.25rem, 7vw, 3rem);
+  }
+
+  .marca {
+    margin-bottom: 1.75rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .tarjetaInicioSesion {
+    min-height: 100vh;
+  }
+
+  .ilustracion {
+    min-height: 34vh;
+  }
+}

@@ -1,4 +1,4 @@
-.avatar {
+.contenedorAvatar {
   position: relative;
   display: inline-flex;
   flex: 0 0 auto;
@@ -13,31 +13,31 @@
   vertical-align: middle;
 }
 
-.small {
+.pequeno {
   width: 24px;
   height: 24px;
   font-size: 8px;
 }
 
-.medium {
+.mediano {
   width: 40px;
   height: 40px;
   font-size: 12px;
 }
 
-.large {
+.grande {
   width: 54px;
   height: 54px;
   font-size: 14px;
 }
 
-.extraLarge {
+.extraGrande {
   width: 64px;
   height: 64px;
   font-size: 16px;
 }
 
-.initials {
+.iniciales {
   display: inline-block;
   max-width: 100%;
   overflow: hidden;
@@ -46,7 +46,7 @@
   white-space: nowrap;
 }
 
-.image {
+.imagen {
   position: absolute;
   inset: 0;
   width: 100%;

@@ -1,73 +1,50 @@
-.page {
+.pagina {
   display: grid;
   gap: var(--space-8);
-  max-width: 70rem;
-  margin: 0 auto;
-  padding: var(--space-8);
 }
 
-.financialSummary {
+.resumenFinanciero {
   display: grid;
   width: min(100%, 29rem);
   gap: var(--space-3);
 }
 
-.financialHeader {
+.encabezadoFinanciero {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
 }
 
-.financialTitle {
+.tituloFinanciero {
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
 }
 
-.monthFilter {
-  display: inline-flex;
-  min-height: 2rem;
-  align-items: center;
-  gap: 0.25rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  padding: 0.25rem 0.625rem;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: 0.7rem;
-  cursor: pointer;
-}
-
-.monthFilter svg {
-  width: 0.75rem;
-  height: 0.75rem;
-}
-
-.financialCards {
+.tarjetasFinancieras {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
 }
 
-.title {
+.tituloSeccion {
   margin: 0;
   font-size: 1.75rem;
 }
 
-.section {
+.seccion {
   display: grid;
   gap: 1rem;
 }
 
-.section h2 {
+.seccion h2 {
   margin: 0;
   font-size: 1.125rem;
   font-weight: 600;
 }
 
-.row {
+.fila {
   display: flex;
   min-height: 5.5rem;
   flex-wrap: wrap;
@@ -79,7 +56,7 @@
   background: var(--color-surface);
 }
 
-.inputsDemo {
+.muestraEntradas {
   display: grid;
   width: min(100%, 42rem);
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -87,7 +64,7 @@
   align-items: start;
 }
 
-.avatarRow {
+.filaAvatares {
   display: flex;
   min-height: 8rem;
   flex-wrap: wrap;
@@ -99,51 +76,50 @@
   background: var(--color-surface);
 }
 
-.avatarSample {
+.muestraAvatar {
   display: grid;
   min-width: 4rem;
   justify-items: center;
   gap: 0.5rem;
 }
 
-.avatarLabel {
+.etiquetaAvatar {
   color: var(--color-text-secondary);
   font-size: 0.6875rem;
 }
 
-.avatarSize {
+.tamanoAvatar {
   color: var(--color-text);
   font-size: 0.6875rem;
   font-weight: 600;
 }
 
 @media (max-width: 640px) {
-  .page {
+  .pagina {
     gap: var(--space-6);
-    padding: var(--space-4);
   }
 
-  .row {
+  .fila {
     gap: 0.75rem;
     padding: 0.75rem;
   }
 
-  .financialCards {
+  .tarjetasFinancieras {
     gap: 0.625rem;
   }
 
-  .inputsDemo {
+  .muestraEntradas {
     grid-template-columns: 1fr;
   }
 
-  .avatarRow {
+  .filaAvatares {
     justify-content: space-around;
     gap: 1rem;
   }
 }
 
 @media (max-width: 420px) {
-  .financialCards {
+  .tarjetasFinancieras {
     grid-template-columns: 1fr;
   }
 }

@@ -1,39 +1,39 @@
 'use client';
 
 import { useState } from 'react';
-import styles from './Button.module.css';
+import estilos from './Button.module.css';
 
-const sizes = {
-    small: styles.small,
-    medium: styles.medium,
-    large: styles.large,
+const clasesPorTamano = {
+    small: estilos.pequeno,
+    medium: estilos.mediano,
+    large: estilos.grande,
 };
 
-const radii = {
-    full: styles.radiusFull,
-    large: styles.radiusLarge,
-    medium: styles.radiusMedium,
-    small: styles.radiusSmall,
-    none: styles.radiusNone,
+const clasesPorRadio = {
+    full: estilos.radioCompleto,
+    large: estilos.radioGrande,
+    medium: estilos.radioMediano,
+    small: estilos.radioPequeno,
+    none: estilos.sinRadio,
 };
 
-const colors = {
-    default: styles.colorDefault,
-    primary: styles.colorPrimary,
-    secondary: styles.colorSecondary,
-    success: styles.colorSuccess,
-    warning: styles.colorWarning,
-    danger: styles.colorDanger,
+const clasesPorColor = {
+    default: estilos.colorPredeterminado,
+    primary: estilos.colorPrimario,
+    secondary: estilos.colorSecundario,
+    success: estilos.colorExito,
+    warning: estilos.colorAdvertencia,
+    danger: estilos.colorPeligro,
 };
 
-const variants = {
-    solid: styles.solid,
-    faded: styles.faded,
-    bordered: styles.bordered,
-    light: styles.light,
-    flat: styles.flat,
-    ghost: styles.ghost,
-    shadow: styles.shadow,
+const clasesPorVariante = {
+    solid: estilos.solido,
+    faded: estilos.difuminado,
+    bordered: estilos.conBorde,
+    light: estilos.ligero,
+    flat: estilos.plano,
+    ghost: estilos.fantasma,
+    shadow: estilos.conSombra,
 };
 
 export default function Button({
@@ -54,54 +54,54 @@ export default function Button({
     onClick,
     ...props
 }) {
-    const [isPending, setIsPending] = useState(false);
-    const isLoading = loading || isPending;
-    const isDisabled = disabled || isLoading;
+    const [estaPendiente, establecerPendiente] = useState(false);
+    const estaCargando = loading || estaPendiente;
+    const estaDeshabilitado = disabled || estaCargando;
 
-    const buttonClassName = [
-        styles.button,
-        sizes[size] || sizes.medium,
-        radii[radius] || radii.medium,
-        colors[color] || colors.default,
-        variants[variant] || variants.solid,
-        fullWidth && styles.fullWidth,
+    const clasesBoton = [
+        estilos.boton,
+        clasesPorTamano[size] || clasesPorTamano.medium,
+        clasesPorRadio[radius] || clasesPorRadio.medium,
+        clasesPorColor[color] || clasesPorColor.default,
+        clasesPorVariante[variant] || clasesPorVariante.solid,
+        fullWidth && estilos.anchoCompleto,
         className,
     ]
         .filter(Boolean)
         .join(' ');
 
-    const handleClick = (event) => {
-        if (!onClick || isDisabled) return;
+    const manejarClic = (event) => {
+        if (!onClick || estaDeshabilitado) return;
 
-        const result = onClick(event);
-        if (result && typeof result.then === 'function') {
-            setIsPending(true);
-            Promise.resolve(result).then(
-                () => setIsPending(false),
-                () => setIsPending(false)
+        const resultado = onClick(event);
+        if (resultado && typeof resultado.then === 'function') {
+            establecerPendiente(true);
+            Promise.resolve(resultado).then(
+                () => establecerPendiente(false),
+                () => establecerPendiente(false)
             );
         }
     };
 
-    const leftIcon = startIcon || (iconPosition === 'start' ? icon : null);
-    const rightIcon = endIcon || (iconPosition === 'end' ? icon : null);
+    const iconoIzquierdo = startIcon || (iconPosition === 'start' ? icon : null);
+    const iconoDerecho = endIcon || (iconPosition === 'end' ? icon : null);
 
     return (
         <button
             type={type}
-            className={buttonClassName}
-            disabled={isDisabled}
-            aria-busy={isLoading || undefined}
-            onClick={handleClick}
+            className={clasesBoton}
+            disabled={estaDeshabilitado}
+            aria-busy={estaCargando || undefined}
+            onClick={manejarClic}
             {...props}
         >
-            {isLoading ? (
-                <span className={styles.loader} aria-hidden="true" />
+            {estaCargando ? (
+                <span className={estilos.indicadorCarga} aria-hidden="true" />
             ) : (
-                leftIcon && <span className={styles.icon}>{leftIcon}</span>
+                iconoIzquierdo && <span className={estilos.icono}>{iconoIzquierdo}</span>
             )}
-            {children != null && <span className={styles.label}>{children}</span>}
-            {!isLoading && rightIcon && <span className={styles.icon}>{rightIcon}</span>}
+            {children != null && <span className={estilos.etiqueta}>{children}</span>}
+            {!estaCargando && iconoDerecho && <span className={estilos.icono}>{iconoDerecho}</span>}
         </button>
     );
 }

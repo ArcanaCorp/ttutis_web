@@ -2,22 +2,22 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import styles from './Avatar.module.css';
+import estilos from './Avatar.module.css';
 
-const sizes = {
-    small: { className: styles.small, pixels: 24 },
-    medium: { className: styles.medium, pixels: 40 },
-    large: { className: styles.large, pixels: 54 },
-    extraLarge: { className: styles.extraLarge, pixels: 64 },
+const tamanos = {
+    small: { clase: estilos.pequeno, pixeles: 24 },
+    medium: { clase: estilos.mediano, pixeles: 40 },
+    large: { clase: estilos.grande, pixeles: 54 },
+    extraLarge: { clase: estilos.extraGrande, pixeles: 64 },
 };
 
-function getInitials(name) {
-    const words = name.trim().split(/\s+/).filter(Boolean);
+function obtenerIniciales(nombre) {
+    const palabras = nombre.trim().split(/\s+/).filter(Boolean);
 
-    if (words.length === 0) return '?';
-    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    if (palabras.length === 0) return '?';
+    if (palabras.length === 1) return palabras[0].slice(0, 2).toUpperCase();
 
-    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+    return `${palabras[0][0]}${palabras[1][0]}`.toUpperCase();
 }
 
 export default function Avatar({
@@ -30,36 +30,36 @@ export default function Avatar({
     className = '',
     ...props
 }) {
-    const [failedSrc, setFailedSrc] = useState(null);
-    const sizeConfig = sizes[size] || sizes.medium;
-    const showImage = Boolean(src) && failedSrc !== src;
-    const displayInitials = (initials || getInitials(name)).slice(0, 2).toUpperCase();
-    const accessibleName = alt || (name ? `Avatar of ${name}` : 'User avatar');
-    const avatarClassName = [styles.avatar, sizeConfig.className, className]
+    const [origenFallido, establecerOrigenFallido] = useState(null);
+    const configuracionTamano = tamanos[size] || tamanos.medium;
+    const mostrarImagen = Boolean(src) && origenFallido !== src;
+    const inicialesVisibles = (initials || obtenerIniciales(name)).slice(0, 2).toUpperCase();
+    const nombreAccesible = alt || (name ? `Avatar of ${name}` : 'User avatar');
+    const clasesAvatar = [estilos.contenedorAvatar, configuracionTamano.clase, className]
         .filter(Boolean)
         .join(' ');
 
     return (
         <span
-            className={avatarClassName}
+            className={clasesAvatar}
             role={decorative ? undefined : 'img'}
-            aria-label={decorative ? undefined : accessibleName}
+            aria-label={decorative ? undefined : nombreAccesible}
             aria-hidden={decorative || undefined}
             {...props}
         >
-            {showImage ? (
+            {mostrarImagen ? (
                 <Image
-                    className={styles.image}
+                    className={estilos.imagen}
                     src={src}
                     alt=""
-                    width={sizeConfig.pixels}
-                    height={sizeConfig.pixels}
+                    width={configuracionTamano.pixeles}
+                    height={configuracionTamano.pixeles}
                     unoptimized
-                    onError={() => setFailedSrc(src)}
+                    onError={() => establecerOrigenFallido(src)}
                 />
             ) : (
-                <span className={styles.initials} aria-hidden="true">
-                    {displayInitials}
+                <span className={estilos.iniciales} aria-hidden="true">
+                    {inicialesVisibles}
                 </span>
             )}
         </span>

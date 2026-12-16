@@ -5,41 +5,41 @@ import {
     LoaderCircle,
     TriangleAlert,
 } from 'lucide-react';
-import styles from './Badge.module.css';
+import estilos from './Badge.module.css';
 
-const statuses = {
+const estados = {
     default: {
-        label: 'Default',
-        className: styles.statusDefault,
-        Icon: CircleMinus,
+        etiqueta: 'Default',
+        clase: estilos.estadoPredeterminado,
+        Icono: CircleMinus,
     },
     processing: {
-        label: 'Processing',
-        className: styles.statusProcessing,
-        Icon: LoaderCircle,
+        etiqueta: 'Processing',
+        clase: estilos.estadoProcesando,
+        Icono: LoaderCircle,
     },
     success: {
-        label: 'Success',
-        className: styles.statusSuccess,
-        Icon: CircleCheck,
+        etiqueta: 'Success',
+        clase: estilos.estadoExitoso,
+        Icono: CircleCheck,
     },
     warning: {
-        label: 'Warning',
-        className: styles.statusWarning,
-        Icon: TriangleAlert,
+        etiqueta: 'Warning',
+        clase: estilos.estadoAdvertencia,
+        Icono: TriangleAlert,
     },
     error: {
-        label: 'Error',
-        className: styles.statusError,
-        Icon: CircleX,
+        etiqueta: 'Error',
+        clase: estilos.estadoError,
+        Icono: CircleX,
     },
 };
 
-const variants = {
-    dot: styles.dot,
-    filled: styles.filled,
-    outlined: styles.outlined,
-    outlinedDot: styles.outlinedDot,
+const clasesPorVariante = {
+    dot: estilos.punto,
+    filled: estilos.relleno,
+    outlined: estilos.contorno,
+    outlinedDot: estilos.contornoConPunto,
 };
 
 export default function Badge({
@@ -50,31 +50,31 @@ export default function Badge({
     className = '',
     ...props
 }) {
-    const statusConfig = statuses[status] || statuses.default;
-    const variantClassName = variants[variant] || variants.dot;
-    const StatusIcon = statusConfig.Icon;
-    const showIcon = variant === 'filled' || variant === 'outlined';
-    const showDot = variant === 'dot' || variant === 'outlinedDot';
+    const configuracionEstado = estados[status] || estados.default;
+    const claseVariante = clasesPorVariante[variant] || clasesPorVariante.dot;
+    const IconoEstado = configuracionEstado.Icono;
+    const mostrarIcono = variant === 'filled' || variant === 'outlined';
+    const mostrarPunto = variant === 'dot' || variant === 'outlinedDot';
 
-    const badgeClassName = [
-        styles.badge,
-        statusConfig.className,
-        variantClassName,
-        status === 'processing' && showIcon && styles.spinning,
+    const clasesInsignia = [
+        estilos.insignia,
+        configuracionEstado.clase,
+        claseVariante,
+        status === 'processing' && mostrarIcono && estilos.girando,
         className,
     ]
         .filter(Boolean)
         .join(' ');
 
     return (
-        <span className={badgeClassName} {...props}>
-            {showDot && <span className={styles.statusDot} aria-hidden="true" />}
-            {showIcon && (
-                <span className={styles.icon} aria-hidden="true">
-                    {icon || <StatusIcon />}
+        <span className={clasesInsignia} {...props}>
+            {mostrarPunto && <span className={estilos.puntoEstado} aria-hidden="true" />}
+            {mostrarIcono && (
+                <span className={estilos.icono} aria-hidden="true">
+                    {icon || <IconoEstado />}
                 </span>
             )}
-            <span>{children ?? statusConfig.label}</span>
+            <span>{children ?? configuracionEstado.etiqueta}</span>
         </span>
     );
 }

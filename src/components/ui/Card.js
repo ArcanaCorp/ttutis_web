@@ -1,42 +1,42 @@
 'use client';
 
 import { ArrowDownRight, ArrowUpRight, MoreVertical } from 'lucide-react';
-import styles from './Card.module.css';
+import estilos from './Card.module.css';
 
-const toneStyles = {
-    income: styles.income,
-    expense: styles.expense,
-    savings: styles.savings,
+const clasesPorTono = {
+    income: estilos.ingresos,
+    expense: estilos.gastos,
+    savings: estilos.ahorros,
 };
 
-function createChartPath(data) {
-    if (!Array.isArray(data) || data.length < 2) return '';
+function crearRutaGrafico(datos) {
+    if (!Array.isArray(datos) || datos.length < 2) return '';
 
-    const width = 120;
-    const height = 30;
-    const values = data.map(Number);
-    const minimum = Math.min(...values);
-    const range = Math.max(...values) - minimum || 1;
+    const ancho = 120;
+    const alto = 30;
+    const valores = datos.map(Number);
+    const minimo = Math.min(...valores);
+    const rango = Math.max(...valores) - minimo || 1;
 
-    const points = values.map((value, index) => {
-        const x = (index / (values.length - 1)) * width;
-        const y = height - ((value - minimum) / range) * (height - 4) - 2;
+    const puntos = valores.map((valor, indice) => {
+        const x = (indice / (valores.length - 1)) * ancho;
+        const y = alto - ((valor - minimo) / rango) * (alto - 4) - 2;
         return { x, y };
     });
 
-    let path = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+    let ruta = `M ${puntos[0].x.toFixed(1)} ${puntos[0].y.toFixed(1)}`;
 
-    for (let index = 1; index < points.length - 1; index += 1) {
-        const current = points[index];
-        const next = points[index + 1];
-        const midpointX = (current.x + next.x) / 2;
-        const midpointY = (current.y + next.y) / 2;
-        path += ` Q ${current.x.toFixed(1)} ${current.y.toFixed(1)} ${midpointX.toFixed(1)} ${midpointY.toFixed(1)}`;
+    for (let indice = 1; indice < puntos.length - 1; indice += 1) {
+        const actual = puntos[indice];
+        const siguiente = puntos[indice + 1];
+        const puntoMedioX = (actual.x + siguiente.x) / 2;
+        const puntoMedioY = (actual.y + siguiente.y) / 2;
+        ruta += ` Q ${actual.x.toFixed(1)} ${actual.y.toFixed(1)} ${puntoMedioX.toFixed(1)} ${puntoMedioY.toFixed(1)}`;
     }
 
-    const lastPoint = points[points.length - 1];
-    path += ` T ${lastPoint.x.toFixed(1)} ${lastPoint.y.toFixed(1)}`;
-    return path;
+    const ultimoPunto = puntos[puntos.length - 1];
+    ruta += ` T ${ultimoPunto.x.toFixed(1)} ${ultimoPunto.y.toFixed(1)}`;
+    return ruta;
 }
 
 export default function Card({
@@ -50,19 +50,19 @@ export default function Card({
     menuLabel = 'More options',
     className = '',
 }) {
-    const TrendIcon = trend === 'down' ? ArrowDownRight : ArrowUpRight;
-    const chartPath = createChartPath(chartData);
-    const cardClassName = [styles.card, toneStyles[tone] || toneStyles.income, className]
+    const IconoTendencia = trend === 'down' ? ArrowDownRight : ArrowUpRight;
+    const rutaGrafico = crearRutaGrafico(chartData);
+    const clasesTarjeta = [estilos.tarjeta, clasesPorTono[tone] || clasesPorTono.income, className]
         .filter(Boolean)
         .join(' ');
 
     return (
-        <article className={cardClassName}>
-            <header className={styles.header}>
-                <span className={styles.title}>{title}</span>
+        <article className={clasesTarjeta}>
+            <header className={estilos.encabezado}>
+                <span className={estilos.titulo}>{title}</span>
                 <button
                     type="button"
-                    className={styles.menuButton}
+                    className={estilos.botonMenu}
                     aria-label={menuLabel}
                     onClick={onMenuClick}
                 >
@@ -71,19 +71,19 @@ export default function Card({
             </header>
 
             <svg
-                className={styles.chart}
+                className={estilos.grafico}
                 viewBox="0 0 120 32"
                 preserveAspectRatio="none"
                 role="img"
                 aria-label={`Trend for ${title}`}
             >
-                <path className={styles.chartLine} d={chartPath} />
+                <path className={estilos.lineaGrafico} d={rutaGrafico} />
             </svg>
 
-            <footer className={styles.footer}>
-                <strong className={styles.value}>{value}</strong>
-                <span className={`${styles.change} ${trend === 'down' ? styles.down : styles.up}`}>
-                    <TrendIcon aria-hidden="true" />
+            <footer className={estilos.pie}>
+                <strong className={estilos.valor}>{value}</strong>
+                <span className={`${estilos.cambio} ${trend === 'down' ? estilos.baja : estilos.alza}`}>
+                    <IconoTendencia aria-hidden="true" />
                     {change}
                 </span>
             </footer>

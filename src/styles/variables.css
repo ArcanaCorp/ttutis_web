@@ -1,13 +1,13 @@
 :root {
   --color-default: #3f3f46;
-  --color-primary: #006fee;
+  --color-primary: #2E6B66;
   --color-secondary: #9353d3;
   --color-success: #17c964;
   --color-warning: #f5a524;
   --color-danger: #f31260;
 
   --color-on-default: #ffffff;
-  --color-on-primary: #ffffff;
+  --color-on-primary: #FFFFFF;
   --color-on-secondary: #ffffff;
   --color-on-success: #ffffff;
   --color-on-warning: #171717;
@@ -17,6 +17,13 @@
   --color-surface: #ffffff;
   --color-surface-muted: #f4f4f5;
   --color-border: #d4d4d8;
+  --gradient-sidebar-glass: linear-gradient(
+    180deg,
+    #dfecea 0%,
+    #e9f0f0 32%,
+    #f2f3f5 68%,
+    #f5f6f7 100%
+  );
 
   --shadow-button-color: 0 4px 12px color-mix(in srgb, var(--color-primary) 28%, transparent);
   --shadow-button-color-hover: 0 7px 18px color-mix(in srgb, var(--color-primary) 35%, transparent);

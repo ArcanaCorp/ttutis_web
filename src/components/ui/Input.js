@@ -1,12 +1,12 @@
 'use client';
 
 import { useId } from 'react';
-import styles from './Input.module.css';
+import estilos from './Input.module.css';
 
-const sizes = {
-    small: styles.small,
-    medium: styles.medium,
-    large: styles.large,
+const clasesPorTamano = {
+    small: estilos.pequeno,
+    medium: estilos.mediano,
+    large: estilos.grande,
 };
 
 export default function Input({
@@ -25,63 +25,63 @@ export default function Input({
     wrapperClassName = '',
     ...props
 }) {
-    const generatedId = useId();
-    const inputId = id || `input-${generatedId}`;
-    const helperId = helperText ? `${inputId}-helper` : null;
-    const errorId = error ? `${inputId}-error` : null;
-    const { 'aria-describedby': externalDescribedBy, ...inputProps } = props;
-    const describedBy = [externalDescribedBy, helperId, errorId]
+    const idGenerado = useId();
+    const idCampo = id || `input-${idGenerado}`;
+    const idAyuda = helperText ? `${idCampo}-helper` : null;
+    const idError = error ? `${idCampo}-error` : null;
+    const { 'aria-describedby': descripcionExterna, ...propsCampo } = props;
+    const descripcionAsociada = [descripcionExterna, idAyuda, idError]
         .filter(Boolean)
         .join(' ');
 
-    const wrapperClasses = [
-        styles.wrapper,
-        fullWidth && styles.fullWidth,
+    const clasesContenedor = [
+        estilos.contenedor,
+        fullWidth && estilos.anchoCompleto,
         wrapperClassName,
     ]
         .filter(Boolean)
         .join(' ');
 
-    const fieldClasses = [
-        styles.field,
-        sizes[size] || sizes.medium,
-        error && styles.hasError,
-        disabled && styles.disabled,
+    const clasesCampo = [
+        estilos.campo,
+        clasesPorTamano[size] || clasesPorTamano.medium,
+        error && estilos.conError,
+        disabled && estilos.deshabilitado,
     ]
         .filter(Boolean)
         .join(' ');
 
     return (
-        <div className={wrapperClasses}>
+        <div className={clasesContenedor}>
             {label && (
-                <label className={styles.label} htmlFor={inputId}>
+                <label className={estilos.etiqueta} htmlFor={idCampo}>
                     {label}
-                    {required && <span className={styles.required} aria-hidden="true">*</span>}
+                    {required && <span className={estilos.requerido} aria-hidden="true">*</span>}
                 </label>
             )}
 
-            <div className={fieldClasses}>
-                {startIcon && <span className={styles.icon}>{startIcon}</span>}
+            <div className={clasesCampo}>
+                {startIcon && <span className={estilos.icono}>{startIcon}</span>}
                 <input
-                    id={inputId}
+                    id={idCampo}
                     type={type}
-                    className={[styles.input, className].filter(Boolean).join(' ')}
+                    className={[estilos.entrada, className].filter(Boolean).join(' ')}
                     disabled={disabled}
                     required={required}
                     aria-invalid={error ? 'true' : undefined}
-                    aria-describedby={describedBy || undefined}
-                    {...inputProps}
+                    aria-describedby={descripcionAsociada || undefined}
+                    {...propsCampo}
                 />
-                {endIcon && <span className={styles.icon}>{endIcon}</span>}
+                {endIcon && <span className={estilos.icono}>{endIcon}</span>}
             </div>
 
             {helperText && !error && (
-                <span className={styles.helperText} id={helperId}>
+                <span className={estilos.textoAyuda} id={idAyuda}>
                     {helperText}
                 </span>
             )}
             {error && (
-                <span className={styles.error} id={errorId} role="alert">
+                <span className={estilos.error} id={idError} role="alert">
                     {error}
                 </span>
             )}
